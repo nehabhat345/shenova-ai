@@ -1,0 +1,12 @@
+smolagents
+gradio
+huggingface_hub
+duckduckgo-search
+requests
+beautifulsoup4
+pandas
+numpy
+PyPDF2
+openpyxl
+pillow
+python-dotenv
