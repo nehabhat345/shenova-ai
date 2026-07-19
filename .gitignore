@@ -8,6 +8,14 @@ __pycache__/
 # Environment
 .env
 
+# Hugging Face / ML models
+.cache/
+.cache/huggingface/
+huggingface/
+models/
+*.safetensors
+*.bin
+
 # Logs
 logs/
 
