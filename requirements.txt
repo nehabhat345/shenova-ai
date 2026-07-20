@@ -7,7 +7,12 @@ accelerate
 huggingface_hub
 python-dotenv
 
-duckduckgo-search
+ddgs
 requests
 beautifulsoup4
 PyPDF2
+
+pandas
+numpy
+openpyxl
+pillow

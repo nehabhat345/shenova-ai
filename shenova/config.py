@@ -19,10 +19,11 @@ class Settings:
     HF_TOKEN: str = os.getenv("HF_TOKEN", "")
 
     # Local model
+    # MODEL_ID: str = "Qwen/Qwen2.5-1.5B-Instruct"
     MODEL_ID: str = "Qwen/Qwen2.5-1.5B-Instruct"
 
     # Keep GAIA responses short
-    MAX_STEPS: int = 4
+    MAX_STEPS: int = 3
 
     GAIA_MODE: bool = True
 
