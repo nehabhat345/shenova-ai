@@ -26,8 +26,7 @@ class ShenovaAgent:
 
         self.model = TransformersModel(
             model_id=settings.MODEL_ID,
-            device_map="cpu",
-            max_new_tokens=512,
+            max_new_tokens=128,
         )
 
         self.agent = CodeAgent(
@@ -39,7 +38,7 @@ class ShenovaAgent:
                 run_python,
             ],
             model=self.model,
-            max_steps=3,
+            max_steps=settings.MAX_STEPS,
             verbosity_level=0,
         )
 
@@ -63,10 +62,7 @@ User task:
 
 {question}
 
-Instructions:
-- Use tools when required.
-- Do not hallucinate.
-- Return only the final answer.
+Return only the final answer.
 """
 
         try:
