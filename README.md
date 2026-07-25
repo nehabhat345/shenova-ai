@@ -1,22 +1,16 @@
-# shenova-ai
+---
+title: Shenova AI
+emoji: 🚀
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: "5"
+app_file: app.py
+pinned: false
+---
 
-A simple starter structure for a Shenova AI agent project.
+# Shenova AI
 
-## Structure
+AI agent for the GAIA benchmark.
 
-- app.py: main entry point
-- agent.py: agent logic
-- tools.py: custom tools
-- prompts.py: system prompt
-- config.py: configuration
-- utils.py: helper functions
-- data/: data storage
-- logs/: runtime logs
-- tests/: tests
-- assets/: static assets
-
-## Run
-
-```bash
-python app.py
-```
+Shenova uses reasoning, web search, document analysis, and Python execution tools to solve complex tasks.
