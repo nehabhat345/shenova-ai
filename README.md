@@ -1,5 +1,5 @@
 ---
-title: Shenova AI
+title: Shenova AI GAIA
 emoji: 🚀
 colorFrom: blue
 colorTo: purple
@@ -8,8 +8,6 @@ app_file: app.py
 pinned: false
 ---
 
-# Shenova AI
+# Shenova AI GAIA
 
-AI agent for the GAIA benchmark.
-
-Shenova uses reasoning, web search, document analysis, and Python execution tools to solve complex tasks.
+AI agent for solving GAIA benchmark tasks using reasoning, web search, document analysis and Python tools.

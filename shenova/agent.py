@@ -26,10 +26,9 @@ class ShenovaAgent:
 
         self.model = TransformersModel(
             model_id=settings.MODEL_ID,
-            device_map="auto",
+            device_map="cpu",
             max_new_tokens=512,
         )
-
 
         self.agent = CodeAgent(
             tools=[
@@ -40,8 +39,8 @@ class ShenovaAgent:
                 run_python,
             ],
             model=self.model,
-            max_steps=settings.MAX_STEPS,
-            verbosity_level=1,
+            max_steps=3,
+            verbosity_level=0,
         )
 
 
@@ -57,38 +56,25 @@ class ShenovaAgent:
                 attached_files
             )
 
-
         prompt = f"""
 {SYSTEM_PROMPT}
-
-You are Shenova AI, a GAIA benchmark solving agent.
-
-Follow these rules:
-
-- Do not invent facts.
-- If you do not know something, use tools.
-- Use web_search for current or unknown information.
-- Use Python for calculations.
-- Use document tools for file-based questions.
-- Verify information before answering.
-- Return only the final answer.
 
 User task:
 
 {question}
 
+Instructions:
+- Use tools when required.
+- Do not hallucinate.
+- Return only the final answer.
 """
 
-
         try:
-
             result = self.agent.run(prompt)
 
             return clean_answer(
                 str(result)
             )
 
-
         except Exception as e:
-
             return f"Agent error: {str(e)}"

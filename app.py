@@ -24,7 +24,7 @@ demo = gr.Interface(
         label="Answer"
     ),
     title="🚀 Shenova AI",
-    description="GAIA benchmark AI agent with reasoning, web search, document analysis and Python execution."
+    description="GAIA benchmark AI agent using reasoning, search and tools."
 )
 
 
