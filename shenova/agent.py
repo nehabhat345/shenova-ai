@@ -39,8 +39,13 @@ class ShenovaAgent:
                 run_python,
             ],
             model=self.model,
-            max_steps=3,
+            max_steps=settings.MAX_STEPS,
             verbosity_level=1,
+            additional_authorized_imports=[
+                "requests",
+                "pandas",
+                "numpy",
+            ],
         )
 
 
