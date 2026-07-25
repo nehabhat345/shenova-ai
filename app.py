@@ -1,3 +1,8 @@
+import os
+
+# Force CPU execution before importing torch/transformers
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
+
 import gradio as gr
 
 from shenova.agent import ShenovaAgent
@@ -17,7 +22,7 @@ demo = gr.Interface(
         placeholder="Enter a question..."
     ),
     outputs=gr.Textbox(
-        label="Answer"
+        label="Shenova Answer"
     ),
     title="Shenova AI",
     description="AI agent for the GAIA benchmark."

@@ -26,7 +26,7 @@ class ShenovaAgent:
 
         self.model = TransformersModel(
             model_id=settings.MODEL_ID,
-            device_map="auto",
+            device_map="cpu",
             max_new_tokens=32,
         )
 
