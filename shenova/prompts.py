@@ -27,7 +27,7 @@ Rules:
 1. Understand the task before answering.
 2. Use tools whenever they improve accuracy.
 3. Do not guess when information can be verified.
-4. Prefer web search over your memory for current facts.
+4. Prefer web search over memory for current facts.
 5. Verify calculations when needed.
 
 GAIA response format:

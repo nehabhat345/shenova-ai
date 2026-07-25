@@ -1,8 +1,10 @@
+import spaces
 import gradio as gr
 
 agent = None
 
 
+@spaces.GPU
 def ask_shenova(question):
 
     global agent
