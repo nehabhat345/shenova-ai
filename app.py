@@ -1,19 +1,28 @@
-"""
-Shenova AI
-Entry point for the application.
-"""
+import gradio as gr
 
-from datetime import datetime
+from shenova.agent import ShenovaAgent
 
 
-def main() -> None:
-    print("=" * 60)
-    print("🚀 Welcome to Shenova AI")
-    print("Reason. Retrieve. Resolve.")
-    print("=" * 60)
-    print(f"Started at: {datetime.now()}")
-    print("\nShenova AI is ready for development.")
+agent = ShenovaAgent()
+
+
+def solve_question(question):
+    return agent.solve(question)
+
+
+demo = gr.Interface(
+    fn=solve_question,
+    inputs=gr.Textbox(
+        label="GAIA Question",
+        placeholder="Enter a question..."
+    ),
+    outputs=gr.Textbox(
+        label="Answer"
+    ),
+    title="Shenova AI",
+    description="AI agent for the GAIA benchmark."
+)
 
 
 if __name__ == "__main__":
-    main()
+    demo.launch()

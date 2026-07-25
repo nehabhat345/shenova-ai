@@ -1,5 +1,7 @@
 smolagents==1.26.0
 
+gradio
+
 transformers
 torch
 accelerate
