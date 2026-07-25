@@ -18,12 +18,11 @@ class Settings:
 
     HF_TOKEN: str = os.getenv("HF_TOKEN", "")
 
-    # Local model
-    # MODEL_ID: str = "Qwen/Qwen2.5-1.5B-Instruct"
-    MODEL_ID: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    # Better reasoning model
+    MODEL_ID: str = "Qwen/Qwen2.5-3B-Instruct"
 
-    # Keep GAIA responses short
-    MAX_STEPS: int = 3
+    # Agent reasoning budget
+    MAX_STEPS: int = 8
 
     GAIA_MODE: bool = True
 

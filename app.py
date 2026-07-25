@@ -1,11 +1,8 @@
-import spaces
 import gradio as gr
-
 
 agent = None
 
 
-@spaces.GPU
 def ask_shenova(question):
 
     global agent
@@ -20,14 +17,14 @@ def ask_shenova(question):
 demo = gr.Interface(
     fn=ask_shenova,
     inputs=gr.Textbox(
-        lines=5,
-        label="Question"
+        label="Question",
+        placeholder="Ask Shenova AI..."
     ),
     outputs=gr.Textbox(
-        lines=10,
         label="Answer"
     ),
-    title="🚀 Shenova AI"
+    title="🚀 Shenova AI",
+    description="GAIA benchmark AI agent with reasoning, web search, document analysis and Python execution."
 )
 
 

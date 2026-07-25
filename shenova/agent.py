@@ -26,9 +26,10 @@ class ShenovaAgent:
 
         self.model = TransformersModel(
             model_id=settings.MODEL_ID,
-            device_map="cpu",
-            max_new_tokens=32,
+            device_map="auto",
+            max_new_tokens=512,
         )
+
 
         self.agent = CodeAgent(
             tools=[
@@ -39,15 +40,15 @@ class ShenovaAgent:
                 run_python,
             ],
             model=self.model,
-            max_steps=1,
-            verbosity_level=0,
+            max_steps=settings.MAX_STEPS,
+            verbosity_level=1,
         )
 
 
     def solve(
         self,
         question: str,
-        attached_files: Optional[List[str]]=None
+        attached_files: Optional[List[str]] = None
     ):
 
         if attached_files:
@@ -60,11 +61,22 @@ class ShenovaAgent:
         prompt = f"""
 {SYSTEM_PROMPT}
 
+You are Shenova AI, a GAIA benchmark solving agent.
+
+Follow these rules:
+
+- Do not invent facts.
+- If you do not know something, use tools.
+- Use web_search for current or unknown information.
+- Use Python for calculations.
+- Use document tools for file-based questions.
+- Verify information before answering.
+- Return only the final answer.
+
 User task:
 
 {question}
 
-Return only the final answer.
 """
 
 
