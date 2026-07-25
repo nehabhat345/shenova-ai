@@ -26,7 +26,8 @@ class ShenovaAgent:
 
         self.model = TransformersModel(
             model_id=settings.MODEL_ID,
-            max_new_tokens=128,
+            device_map="cpu",
+            max_new_tokens=256,
         )
 
         self.agent = CodeAgent(
@@ -38,8 +39,8 @@ class ShenovaAgent:
                 run_python,
             ],
             model=self.model,
-            max_steps=settings.MAX_STEPS,
-            verbosity_level=0,
+            max_steps=3,
+            verbosity_level=1,
         )
 
 
