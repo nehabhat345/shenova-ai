@@ -1,33 +1,33 @@
-import os
-
-# Force CPU execution before importing torch/transformers
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
-
 import gradio as gr
 
-from shenova.agent import ShenovaAgent
+agent = None
 
 
-agent = ShenovaAgent()
+def ask_shenova(question):
 
+    global agent
 
-def solve_question(question):
+    if agent is None:
+        from shenova.agent import ShenovaAgent
+        agent = ShenovaAgent()
+
     return agent.solve(question)
 
 
 demo = gr.Interface(
-    fn=solve_question,
+    fn=ask_shenova,
     inputs=gr.Textbox(
-        label="GAIA Question",
-        placeholder="Enter a question..."
+        lines=5,
+        label="Question",
+        placeholder="Ask Shenova AI..."
     ),
     outputs=gr.Textbox(
-        label="Shenova Answer"
+        lines=10,
+        label="Answer"
     ),
-    title="Shenova AI",
-    description="AI agent for the GAIA benchmark."
+    title="🚀 Shenova AI",
+    description="GAIA benchmark AI agent"
 )
 
 
-if __name__ == "__main__":
-    demo.launch()
+demo.launch()
