@@ -19,3 +19,7 @@ pandas
 numpy
 openpyxl
 pillow
+
+openai-whisper
+torchaudio
+sentencepiece

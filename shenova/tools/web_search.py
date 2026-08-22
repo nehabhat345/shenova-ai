@@ -3,12 +3,11 @@ from ddgs import DDGS
 
 
 class WebSearchTool(Tool):
-
     name = "web_search"
 
     description = """
-    Search the web for current information.
-    Use this when information may have changed.
+    Search the web for information. Use this for factual questions
+    requiring external/current information.
     """
 
     inputs = {
@@ -21,14 +20,18 @@ class WebSearchTool(Tool):
     output_type = "string"
 
     def forward(self, query: str):
-
         results = []
 
-        with DDGS() as ddgs:
-            for r in ddgs.text(query, max_results=5):
-                results.append(
-                    f"{r.get('title')}\n{r.get('body')}\n{r.get('href')}"
-                )
+        try:
+            with DDGS() as ddgs:
+                for r in ddgs.text(query, max_results=8):
+                    results.append(
+                        f"TITLE: {r.get('title')}\n"
+                        f"BODY: {r.get('body')}\n"
+                        f"URL: {r.get('href')}"
+                    )
+        except Exception as e:
+            return f"Web search failed: {e}"
 
         return "\n\n".join(results)
 
